@@ -31,3 +31,13 @@ if (soundCloudPath && distroKidPath) {
     assert.ok(ojos.every(r => r.workId === null && r.releases.length === 1));
   });
 }
+
+test('Deduplica candidatos del mismo track sin fusionar grabaciones', () => {
+  const url = 'https://soundcloud.com/iyari-c/tus-ojos';
+  const other = 'https://soundcloud.com/iyari-c/tus-ojos-2';
+  const candidates = `${url} | ${url}| ${other} | `;
+  const catalog = buildCatalog(sc, `Lanzamiento,Artista,Número,Título,URLs SoundCloud\nTus Ojos,Iyari,1,Tus Ojos,${candidates}\n`);
+  assert.deepEqual(catalog.releases[0].tracks[0].candidates, [url, other]);
+  assert.equal(catalog.recordings.length, 2);
+  assert.ok(catalog.recordings.every(r => r.workId === null && r.releases.length === 1));
+});
