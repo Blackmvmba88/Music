@@ -64,7 +64,7 @@ export function buildCatalog(soundCloudCsv, distroKidCsv) {
     }
     const releaseKey = release.id;
     const track = { id: JSON.stringify([releaseKey, row.Número]), number: row.Número, title: row.Título,
-      lyricsStatus: row['Estado de letras'], candidates: (row['URLs SoundCloud'] || '').split(' | ').filter(Boolean) };
+      lyricsStatus: row['Estado de letras'], candidates: [...new Set((row['URLs SoundCloud'] || '').split(/\s*\|\s*/).map(value => value.trim()).filter(Boolean))] };
     release.tracks.push(track);
     for (const id of track.candidates) recordings.get(id)?.releases.push({ release: release.title, track: track.title, lyricsStatus: track.lyricsStatus });
   }
