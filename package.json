@@ -45,6 +45,8 @@
     "library:watch-downloads": "node scripts/watch-downloads.mjs",
     "library:lyrics": "node scripts/extract-lyrics.mjs",
     "library:covers": "node scripts/consolidate-cover-inbox.mjs",
+    "library:soundcloud-banners": "node scripts/soundcloud-track-banners.mjs",
+    "test:soundcloud-banners": "node --test scripts/test-soundcloud-track-banners.mjs",
     "library:soundcloud-artwork": "node scripts/sync-soundcloud-artwork.mjs",
     "library:soundcloud-artwork:apply": "node scripts/sync-soundcloud-artwork.mjs --apply",
     "library:soundcloud-artwork:replace:dry": "node scripts/sync-soundcloud-artwork.mjs --replace-existing",
